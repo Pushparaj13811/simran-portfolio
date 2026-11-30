@@ -1,6 +1,6 @@
 import { chapters } from "@/content/site";
 
-/** Section label — "(01)  About ………… i / viii" — the quiet book reference. */
+/** Section label: "(01)  About ... i / viii", the quiet book reference. */
 export default function Label({ id, children }: { id: string; children?: React.ReactNode }) {
   const i = chapters.findIndex((c) => c.id === id);
   const c = chapters[i];

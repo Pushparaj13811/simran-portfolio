@@ -5,12 +5,12 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Simran Bohara — Marketing, content & UGC, Kathmandu",
+  title: "Simran Bohara | Marketing, content & UGC, Kathmandu",
   description: "Simran Bohara is a sales & marketing specialist, content creator and UGC creator in Kathmandu, Nepal. Stories with a job to do.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Simran Bohara — Stories with a job to do",
-    description: "Marketing, content creation, UGC and social media — from Kathmandu.",
+    title: "Simran Bohara | Stories with a job to do",
+    description: "Marketing, content creation, UGC and social media from Kathmandu.",
     type: "website",
   },
 };

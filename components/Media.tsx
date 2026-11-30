@@ -1,34 +1,52 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Media as M } from "@/content/site";
 
-/** Real media when `src` is set; otherwise a layout-dummy frame with crop
- *  marks and a caption, so empty slots read as deliberate, not fake. */
-export default function Media({ m, inView, className = "" }: { m: M; inView?: boolean; className?: string }) {
+/** Images load lazily with a soft fade. Videos autoplay muted while on screen
+ *  and pause when off screen (or follow `inView` when the parent controls it).
+ *  Items without `src` render as a layout frame with crop marks. */
+export default function Media({ m, inView, className = "", eager }: { m: M; inView?: boolean; className?: string; eager?: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
   const v = useRef<HTMLVideoElement>(null);
+  const [seen, setSeen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const ph = !m.src;
+
+  // own visibility tracking unless the parent passes inView
   useEffect(() => {
-    const el = v.current; if (!el || inView === undefined) return;
-    if (inView && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.play().catch(() => {}); else el.pause();
+    if (inView !== undefined || !box.current) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: "120px 0px" });
+    io.observe(box.current); return () => io.disconnect();
   }, [inView]);
-  const hover = m.kind === "video" && inView === undefined;
+
+  const active = inView ?? seen;
+  useEffect(() => {
+    const el = v.current; if (!el) return;
+    if (active && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.play().catch(() => {});
+    else el.pause();
+  }, [active]);
+
   return (
     <div
-      className={`media ${ph ? "ph" : ""} ${className}`}
+      ref={box}
+      className={`media ${ph ? "ph" : ""} ${loaded ? "ok" : ""} ${className}`}
       style={{ aspectRatio: m.ratio, ["--t1" as string]: m.tone[0], ["--t2" as string]: m.tone[1] }}
-      onPointerEnter={hover ? () => v.current?.play().catch(() => {}) : undefined}
-      onPointerLeave={hover ? () => v.current?.pause() : undefined}
       role={ph ? "img" : undefined}
-      aria-label={ph ? `${m.title} — placeholder` : undefined}
+      aria-label={ph ? `${m.title}, placeholder` : undefined}
     >
-      {!ph && m.kind === "video" && <video ref={v} src={m.src} poster={m.poster || undefined} muted loop playsInline preload="none" aria-label={m.alt || m.title} />}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {!ph && m.kind === "image" && <img src={m.src} alt={m.alt || m.title} loading="lazy" decoding="async" />}
+      {!ph && m.kind === "video" && (
+        <video ref={v} src={m.src} poster={m.poster || undefined} muted loop playsInline preload="none"
+          aria-label={m.alt || m.title} onLoadedData={() => setLoaded(true)} />
+      )}
+      {!ph && m.kind === "image" && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={m.src} alt={m.alt || m.title} loading={eager ? "eager" : "lazy"} decoding="async" onLoad={() => setLoaded(true)} />
+      )}
       {ph && (
         <span className="ph-cap" aria-hidden="true">
           {m.kind === "video" && <span className="x" />}
           <span className="mono">{m.title}</span>
-          <span className="mono">{m.meta} — placeholder</span>
+          <span className="mono">{m.meta}</span>
         </span>
       )}
     </div>
@@ -40,7 +58,7 @@ export function Figure({ m, n, inView }: { m: M; n?: string; inView?: boolean })
   return (
     <figure className="fig">
       <Media m={m} inView={inView} />
-      <figcaption className="mono lc muted"><span>{n ? `${n} — ` : ""}{m.title}</span><span>{m.meta}</span></figcaption>
+      <figcaption className="mono lc muted"><span>{n ? `${n}  ` : ""}{m.title}</span><span>{m.meta}</span></figcaption>
     </figure>
   );
 }

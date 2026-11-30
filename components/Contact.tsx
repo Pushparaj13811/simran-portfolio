@@ -30,7 +30,7 @@ export default function Contact() {
         <div className="back-fit"><FitText text="Simran Bohara" /></div>
         <div className="back-foot mono">
           <span>© 2026 {profile.name}</span>
-          <span>Every brand has a story — most are waiting for the right teller.</span>
+          <span>Every brand has a story. Most are waiting for the right teller.</span>
           <button className="mono" onClick={() => window.dispatchEvent(new Event("replay-cover"))}>Close the book ↑</button>
         </div>
       </div>

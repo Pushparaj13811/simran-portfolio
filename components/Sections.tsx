@@ -57,7 +57,7 @@ export function Thinking() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="pr-coda"><p className="lead">Most marketing answers one of these questions. Good marketing answers all three — before the first frame is shot.</p></Reveal>
+        <Reveal className="pr-coda"><p className="lead">Most marketing answers one of these questions. Good marketing answers all three, before the first frame is shot.</p></Reveal>
       </div>
     </section>
   );
@@ -69,16 +69,16 @@ export function Cases() {
       {cases.map((c, i) => (
         <article key={c.title} className="case" style={{ background: c.color }}>
           <div className="wrap grid">
-            {i === 0 ? <Label id="cases">Case studies</Label> : <p className="label mono"><span>(06.{i + 1})</span><span>Case study</span><span className="f">Placeholder</span></p>}
+            {i === 0 ? <Label id="cases">Case studies</Label> : <p className="label mono"><span>(06.{i + 1})</span><span>Case study</span><span className="f">vi / viii</span></p>}
             <div className="case-t">
-              <p className="mono" style={{ opacity: 0.7, marginBottom: 18 }}>({String(i + 1).padStart(2, "0")}) — {c.type}</p>
+              <p className="mono" style={{ opacity: 0.7, marginBottom: 18 }}>({String(i + 1).padStart(2, "0")}) {c.type}</p>
               <Lines as="h3" lines={[c.title]} />
             </div>
             <dl className="case-meta mono lc">
               <div><dt style={{ opacity: 0.6 }}>Client</dt><dd>{c.brand}</dd></div>
               <div><dt style={{ opacity: 0.6 }}>Year</dt><dd>{c.year}</dd></div>
             </dl>
-            <Reveal variant="turn" className="case-media"><Media m={{ ...c.media, ratio: "21 / 9" }} /></Reveal>
+            <Reveal variant="turn" className="case-media"><Media m={c.media} /></Reveal>
             <div className="case-body">
               {[["Brief", c.brief], ["Approach", c.approach], ["Execution", c.execution], ["Outcome", c.outcome]].map(([k, v]) => (
                 <div key={k}><span className="mono" style={{ opacity: 0.6 }}>{k}</span><p>{v}</p></div>

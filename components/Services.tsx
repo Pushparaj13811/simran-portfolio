@@ -17,7 +17,7 @@ export default function Services() {
       <div className="wrap grid">
         <Label id="services" />
         <Lines className="d2 sv-head" lines={["What I do."]} />
-        <Reveal className="sv-intro"><p className="body muted">The creative and the commercial, handled by the same person — so the idea and the sales target never drift apart.</p></Reveal>
+        <Reveal className="sv-intro"><p className="body muted">The creative and the commercial, handled by the same person, so the idea and the sales target never drift apart.</p></Reveal>
         <ul className="sv" onPointerMove={move} onPointerLeave={() => setHot(null)}>
           {services.map((x, i) => (
             <li key={x.name} onPointerEnter={(e) => e.pointerType === "mouse" && setHot(i)}>
@@ -31,7 +31,7 @@ export default function Services() {
         <div className="formats mono lc muted" aria-label="Formats"><span>(Formats)</span>{formats.map((f) => <span key={f}>{f}</span>)}</div>
       </div>
       <div ref={fl} className={`sv-float ${hot !== null ? "on" : ""}`} aria-hidden="true">
-        <Media m={{ kind: "image", title: s.name, meta: "4:5", ratio: "4 / 5", src: "", tone: s.tone }} />
+        <Media m={{ kind: "image", title: s.name, meta: "4:5", ratio: "4 / 5", src: s.img, alt: "", tone: s.tone }} eager />
       </div>
     </section>
   );

@@ -95,7 +95,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- media frames (placeholders look like a print layout dummy) ---------- */
 .media { position: relative; overflow: hidden; isolation: isolate; }
-.media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
+.media { background: linear-gradient(160deg, var(--t1), var(--t2)); }
+.media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: transform 1.2s var(--out), opacity 0.8s var(--out); }
+.media video[poster], .media.ok video, .media.ok img { opacity: 1; }
 .media:hover img, .media:hover video { transform: scale(1.03); }
 .media.ph { --mk: rgba(242, 237, 228, 0.42); background: color-mix(in srgb, var(--t2) 26%, #191715); color: rgba(242, 237, 228, 0.62); }
 .paper .media.ph, .paper-2 .media.ph { --mk: rgba(20, 18, 16, 0.38); background: color-mix(in srgb, var(--t1) 30%, #ddd5c8); color: rgba(20, 18, 16, 0.6); }
@@ -176,7 +178,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-mid { margin-top: auto; align-items: end; padding-bottom: clamp(16px, 2vw, 32px); }
 .hero-tag { grid-column: 1 / 9; font-size: clamp(30px, 3.6vw, 62px); line-height: 1.02; margin: 0; }
 .hero-fig { grid-column: 10 / 13; }
-.hero-fig .media { aspect-ratio: 4 / 5; }
 .fit { display: block; width: max-content; white-space: nowrap; font-weight: 400; line-height: 0.8; letter-spacing: -0.065em; margin: 0 0 0 -0.04em; font-size: 17.6vw; }
 .hero-meta { margin-top: clamp(14px, 1.6vw, 24px); padding-top: 14px; border-top: 1px solid var(--rule-d); }
 .hero-meta > :nth-child(1) { grid-column: 1 / 4; }

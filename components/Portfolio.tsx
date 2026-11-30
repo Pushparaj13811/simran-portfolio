@@ -33,7 +33,6 @@ export default function Portfolio() {
         <div className="stills">
           {stills.map((m, i) => <Reveal key={m.title} variant="turn" delay={i * 0.05}><Figure m={m} n={String(i + reels.length + 1).padStart(2, "0")} /></Reveal>)}
         </div>
-        <p className="mono lc muted" style={{ marginTop: 40 }}>All frames are placeholders until Simran’s real work is added.</p>
       </div>
     </section>
   );
