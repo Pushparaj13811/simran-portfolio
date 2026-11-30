@@ -1,7 +1,7 @@
 # Simran Bohara — portfolio
 
 A premium editorial portfolio for Simran Bohara (marketing, content & UGC, Kathmandu).
-Built with **Next.js 16 (App Router) + TypeScript + Motion**, exported as a static site and deployed on **Cloudflare Pages**.
+Built with **Next.js 16 (App Router) + TypeScript + Motion**, exported as a static site and deployed on **Cloudflare** (Workers static assets).
 
 The "book" is a feeling, not a gimmick:
 - **Cover intro** — an oxblood cloth cover with a Dhaka-weave band parts at the spine and swings open (once per session). It respects reduced motion, and can be skipped with a click or Enter.
@@ -21,22 +21,18 @@ npm start          # preview ./out
 
 Node 20+ recommended.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers static assets)
 
-**Option A — Git (recommended)**
-1. Push this folder to a GitHub/GitLab repo.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Build command: `npm run build` · Build output directory: `out` · Environment variable: `NODE_VERSION = 22`.
-4. Every push to `main` redeploys. Add your custom domain under the project's *Custom domains*.
+`next build` writes a static site to `out/`, and `wrangler.toml` tells Cloudflare to serve that folder (`[assets] directory = "./out"`).
 
-**Option B — CLI**
-```bash
-npm i -g wrangler
-wrangler login
-npm run deploy     # builds, then: wrangler pages deploy out --project-name simran-bohara
-```
+**Git (connected in the Cloudflare dashboard):** Workers & Pages → Create → Import a repository.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- The Worker name in the dashboard must match `name` in `wrangler.toml` (`simran-portfolio`).
 
-`public/_headers` sets long-term caching for hashed assets and basic security headers.
+**CLI:** `npx wrangler login`, then `npm run deploy`.
+
+`public/_headers` sets long-term caching for hashed assets and basic security headers. A custom domain can be added under the Worker → Settings → Domains & Routes.
 
 ## Editing content
 

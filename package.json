@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "npx serve out",
     "lint": "tsc --noEmit",
-    "deploy": "next build && wrangler pages deploy out --project-name simran-bohara"
+    "deploy": "next build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.0",
