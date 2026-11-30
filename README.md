@@ -5,9 +5,9 @@ Built with **Next.js 16 (App Router) + TypeScript + Motion**, exported as a stat
 
 The "book" is a feeling, not a gimmick:
 - **Cover intro** — an oxblood cloth cover with a Dhaka-weave band parts at the spine and swings open (once per session). It respects reduced motion, and can be skipped with a click or Enter.
-- **Chapter running heads** (i–vii) on every section, plus a live chapter label in the nav.
-- **Contents menu**: the menu turns in like a book page.
-- **Page-turn reveals**: blocks settle into place as you scroll, and media show a folded corner on hover.
+- **Section labels** numbered like chapters: `(01) About … i / viii`.
+- **Index menu**: turns in like a book page.
+- **Page-turn reveals**: blocks settle into place, and headlines rise line by line.
 - **Back-cover footer**, with a **Close the book** link that replays the cover.
 
 ## Run locally
@@ -60,12 +60,16 @@ public/         favicon, _headers, media/
 
 ## Design system
 
+- **Type:** Hanken Grotesk (variable) for display and text, set light (400) with tight tracking. Bodoni Moda italic is a rare accent: the hero tagline and the cover only. IBM Plex Mono is for captions, labels and meta. All three are self-hosted through Fontsource.
+- **Grid:** 12 columns with one gutter (`.grid`), and every section snaps to it. It becomes 6 columns under 860px.
+- **Section labels:** `(01) About ……… i / viii`, which nods to the book.
+- **Media:** an empty slot renders as a layout dummy with crop marks and a caption. Set `src` in `content/site.ts` to show real work.
+- **Colour:**
+
 | Token | Value | Use |
 |---|---|---|
 | Night | `#0e0d0c` | dark bands |
-| Paper | `#f2ede4` / `#e9e2d5` | light bands (lokta-paper ivory) |
-| Ink | `#161412` | text on paper |
-| Accent | `#e2482a` | dots, CTAs, numerals — sparingly |
-| Oxblood | `#4a1a1f` | cover + back cover |
-
-Type: **Instrument Sans** (variable) for display and text, **Instrument Serif** italic for accents. Both are self-hosted through Fontsource, so there are no Google Fonts requests at runtime.
+| Paper | `#f2ede4` / `#e8e1d5` | light bands |
+| Ink | `#141210` | text on paper |
+| Oxblood | `#4a1a1f` | cover + contact |
+| Accent | `#e2482a` | reserved, used sparingly |

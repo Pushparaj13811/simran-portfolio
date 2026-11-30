@@ -58,10 +58,10 @@ export const experience = [
   },
 ];
 
-export const lenses = [
-  { who: "The engineer", asks: "asks how it works." },
-  { who: "The seller", asks: "asks why anyone would buy." },
-  { who: "The storyteller", asks: "asks why anyone would care." },
+export const principles = [
+  { w: "Engineer", q: "How does it work? The systems, the data and the mechanics behind attention." },
+  { w: "Seller", q: "Why would anyone buy? The offer, the objection, the moment someone decides." },
+  { w: "Storyteller", q: "Why would anyone care? The human angle that makes it worth retelling." },
 ];
 
 export const services = [
@@ -90,7 +90,7 @@ export const stills: Media[] = [
 ];
 
 export const showreel: Media = {
-  kind: "video", title: "Showreel", meta: "2026 · placeholder", ratio: "16 / 9", src: "", poster: "", tone: ["#c46a3c", "#4a1a1f"],
+  kind: "video", title: "Showreel", meta: "16:9", ratio: "16 / 9", src: "", poster: "", tone: ["#c46a3c", "#4a1a1f"],
 };
 
 export const cases = [
@@ -128,11 +128,12 @@ export const approach = [
 ];
 
 export const chapters = [
-  { id: "introduction", n: "i", label: "Introduction" },
-  { id: "story", n: "ii", label: "My story" },
-  { id: "services", n: "iii", label: "What I do" },
-  { id: "portfolio", n: "iv", label: "Creative portfolio" },
-  { id: "work", n: "v", label: "Selected work" },
-  { id: "approach", n: "vi", label: "My approach" },
-  { id: "contact", n: "vii", label: "Let’s collaborate" },
+  { id: "about", n: "01", label: "About" },
+  { id: "experience", n: "02", label: "Experience" },
+  { id: "thinking", n: "03", label: "Thinking" },
+  { id: "services", n: "04", label: "Services" },
+  { id: "work", n: "05", label: "Work" },
+  { id: "cases", n: "06", label: "Case studies" },
+  { id: "approach", n: "07", label: "Approach" },
+  { id: "contact", n: "08", label: "Contact" },
 ];

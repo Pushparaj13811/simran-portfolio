@@ -5,7 +5,7 @@ import Showreel from "@/components/Showreel";
 import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
 import Contact from "@/components/Contact";
-import { About, Story, Lenses, Work, Approach } from "@/components/Sections";
+import { About, Experience, Thinking, Cases, Approach } from "@/components/Sections";
 
 export default function Page() {
   return (
@@ -16,11 +16,11 @@ export default function Page() {
         <Hero />
         <Showreel />
         <About />
-        <Story />
-        <Lenses />
+        <Experience />
+        <Thinking />
         <Services />
         <Portfolio />
-        <Work />
+        <Cases />
         <Approach />
       </main>
       <Contact />

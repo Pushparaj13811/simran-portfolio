@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/bodoni-moda/opsz-italic.css";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,8 +21,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <noscript><style>{`.cover-intro{display:none}.turn,.lift,.hero-title .ln>span{transform:none!important;opacity:1!important}.words span{opacity:1}`}</style></noscript>
-        <a href="#introduction" className="sr">Skip to content</a>
+        <noscript><style>{`.cover{display:none}.rise,.turn,.mask>span{transform:none!important;opacity:1!important}.words span{opacity:1}`}</style></noscript>
+        <a href="#about" className="sr">Skip to content</a>
         {children}
       </body>
     </html>
