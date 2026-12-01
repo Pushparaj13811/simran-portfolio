@@ -1,11 +1,9 @@
 /**
  * All site content lives here. Edit this file to update the website.
  *
- * MEDIA: items marked `sample: true` are free-licence stock (Pexels videos,
- * Unsplash photos) used until Simran's own work is ready. To replace one,
- * put the file in /public/media and set `src: "/media/your-file.mp4"`
- * (and `poster` for videos), then delete `sample: true`.
- * Search this file for "sample: true" to find everything still to swap.
+ * MEDIA: files live in /public/media. Photos and reel covers come from
+ * Simran's Instagram (@_si_m_r_a_n_). `href` opens the original post.
+ * For a playable clip, add an .mp4 and use kind: "video" with `poster`.
  *
  * RULE: only add results, clients and numbers that are real and verifiable.
  */
@@ -20,14 +18,9 @@ export type Media = {
   alt?: string;
   tone: [string, string]; // fallback colour while loading
   sample?: boolean;
+  href?: string; // opens the original post
 };
 
-/* helpers for the stock sources */
-const ux = (id: string, w = 1200, h?: number) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}${h ? `&h=${h}` : ""}`;
-const pv = (path: string) => `https://videos.pexels.com/video-files/${path}`;
-const pp = (id: number, file = `pexels-photo-${id}.jpeg`) =>
-  `https://images.pexels.com/videos/${id}/${file}?auto=compress&cs=tinysrgb&w=900`;
 
 /** Public URL of the site. Set NEXT_PUBLIC_SITE_URL in Cloudflare when you add a custom domain. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simran-portfolio.pushparajmehta002.workers.dev").replace(/\/$/, "");
@@ -42,7 +35,7 @@ export const profile = {
   email: "simbohara9@gmail.com",
   linkedin: "https://www.linkedin.com/in/simran-bohara-902999298/",
   // Add real handles when ready, e.g. { label: "Instagram", href: "https://instagram.com/..." }
-  socials: [] as { label: string; href: string }[],
+  socials: [{ label: "Instagram", href: "https://www.instagram.com/_si_m_r_a_n_/" }] as { label: string; href: string }[],
   availability: "Open to UGC, brand work and marketing roles",
 };
 
@@ -77,65 +70,112 @@ export const principles = [
 ];
 
 export const services = [
-  { name: "Digital marketing", line: "Plans that tie every post to a goal.", gets: "Channel plan, goals, monthly review", tone: ["#c9a58c", "#5b3626"] as [string, string], img: ux("photo-1601134991665-a020399422e3", 600, 750) },
-  { name: "Content creation", line: "Ideas, scripts, shoots, edits and captions.", gets: "Concepts, shoot days, edited assets", tone: ["#a9b29c", "#4b5645"] as [string, string], img: ux("photo-1669255034447-92a04063c6b8", 600, 750) },
-  { name: "UGC content", line: "Real-feeling video for product pages and ads.", gets: "Hooks, demos, reviews, raw and edited cuts", tone: ["#d8c19a", "#8a6a3c"] as [string, string], img: ux("photo-1620916297397-a4a5402a3c6c", 600, 750) },
-  { name: "Social media management", line: "Calendars, community and steady consistency.", gets: "Calendar, posting, replies, reporting", tone: ["#9aa4b0", "#39414c"] as [string, string], img: ux("photo-1759215524500-8834e4935603", 600, 750) },
-  { name: "Brand storytelling", line: "The one idea your audience retells.", gets: "Story platform, voice, key messages", tone: ["#b98a86", "#4a1a1f"] as [string, string], img: ux("photo-1613915617430-8ab0fd7c6baf", 600, 750) },
-  { name: "Campaign strategy", line: "From brief, to launch, to what we learned.", gets: "Brief, concept, rollout, wrap report", tone: ["#c4b6a3", "#5c5245"] as [string, string], img: ux("photo-1647427854253-b92bb40c9330", 600, 750) },
-  { name: "Sales & business development", line: "Conversations that turn interest into deals.", gets: "Pitch material, outreach, follow-up", tone: ["#a39a8f", "#2f2b27"] as [string, string], img: ux("photo-1534201569625-ed4662d8be97", 600, 750) },
+  { name: "Digital marketing", line: "Plans that tie every post to a goal.", gets: "Channel plan, goals, monthly review", tone: ["#c9a58c", "#5b3626"] as [string, string], img: "/media/reel-inflancer-growth.jpg" },
+  { name: "Content creation", line: "Ideas, scripts, shoots, edits and captions.", gets: "Concepts, shoot days, edited assets", tone: ["#a9b29c", "#4b5645"] as [string, string], img: "/media/reel-dont-look.jpg" },
+  { name: "UGC content", line: "Real-feeling video for product pages and ads.", gets: "Hooks, demos, reviews, raw and edited cuts", tone: ["#d8c19a", "#8a6a3c"] as [string, string], img: "/media/reel-cotton-hemp.jpg" },
+  { name: "Social media management", line: "Calendars, community and steady consistency.", gets: "Calendar, posting, replies, reporting", tone: ["#9aa4b0", "#39414c"] as [string, string], img: "/media/reel-tabela-dashain.jpg" },
+  { name: "Brand storytelling", line: "The one idea your audience retells.", gets: "Story platform, voice, key messages", tone: ["#b98a86", "#4a1a1f"] as [string, string], img: "/media/reel-meet-on-chai.jpg" },
+  { name: "Campaign strategy", line: "From brief, to launch, to what we learned.", gets: "Brief, concept, rollout, wrap report", tone: ["#c4b6a3", "#5c5245"] as [string, string], img: "/media/reel-inflancer-dashain.jpg" },
+  { name: "Sales & business development", line: "Conversations that turn interest into deals.", gets: "Pitch material, outreach, follow-up", tone: ["#a39a8f", "#2f2b27"] as [string, string], img: "/media/reel-inflancer-hired.jpg" },
 ];
 
-export const heroClip: Media = {
-  kind: "video", title: "Serum drop", meta: "Product film", ratio: "16 / 9", sample: true,
-  src: pv("7019510/7019510-hd_1280_720_25fps.mp4"), poster: pp(7019510), tone: ["#cbb79c", "#6b5338"],
-};
+const ig = (id: string) => `https://www.instagram.com/reel/${id}/`;
+const img = (file: string, title: string, meta: string, ratio: string, alt: string, href?: string): Media =>
+  ({ kind: "image", title, meta, ratio, src: `/media/${file}.jpg`, alt, href, tone: ["#3a322c", "#141210"] });
 
+export const heroClip: Media = img("portrait-1", "Simran Bohara", "Kathmandu", "4 / 5", "Simran Bohara smiling at a café table");
+
+/** Reels from Simran's Instagram. Covers are stills; each opens the live reel. */
 export const reels: Media[] = [
-  { kind: "video", title: "Evening routine", meta: "9:16 · UGC", ratio: "9 / 16", sample: true, src: pv("6446140/6446140-hd_720_1280_25fps.mp4"), poster: pp(6446140), tone: ["#d9cfc4", "#6d625a"] },
-  { kind: "video", title: "Slow pour", meta: "9:16 · Café", ratio: "9 / 16", sample: true, src: pv("27938665/12266526_720_1280_60fps.mp4"), poster: pp(27938665, "artisanal-coffee-barista-at-home-caffeine-fix-ceramic-mug-27938665.jpeg"), tone: ["#cfc8c0", "#3b2f28"] },
-  { kind: "video", title: "Unboxing", meta: "9:16 · Product", ratio: "9 / 16", sample: true, src: pv("6568265/6568265-hd_720_1366_25fps.mp4"), poster: pp(6568265), tone: ["#b9a9a0", "#5a1d22"] },
-  { kind: "video", title: "Street style", meta: "9:16 · Fashion", ratio: "9 / 16", sample: true, src: pv("34213083/14501192_720_1280_50fps.mp4"), poster: pp(34213083), tone: ["#a7a59a", "#3d3f3a"] },
-  { kind: "video", title: "On set", meta: "9:16 · Behind the scenes", ratio: "9 / 16", sample: true, src: pv("34373825/14561741_720_1280_30fps.mp4"), poster: pp(34373825), tone: ["#c9c6c1", "#45423e"] },
-  { kind: "video", title: "Sheet mask", meta: "9:16 · Skincare", ratio: "9 / 16", sample: true, src: pv("7550880/7550880-hd_720_1280_25fps.mp4"), poster: pp(7550880, "applying-beautiful-beauty-routine-bride-7550880.jpeg"), tone: ["#e1cfc2", "#8a6a58"] },
+  img("reel-inflancer-hired", "You hired us. Now what?", "Inflancer Technology", "9 / 16", "Simran presenting an Inflancer Technology reel", ig("DcJCgxrTVe-")),
+  img("reel-tabela-retreat", "Resilience retreat", "Tabela Nepal", "9 / 16", "Simran with horses at Tabela Nepal", ig("Dc4_GMOIhm4")),
+  img("reel-meet-on-chai", "Meet on Chai", "Brand film", "9 / 16", "Team around a table for the Meet on Chai brand reel", ig("DeBbKvXDOre")),
+  img("reel-cotton-hemp", "Where ideas get built", "Inflancer x Cotton Hemp Creation", "9 / 16", "Simran outside the Cotton Hemp Creation store", ig("Dc5MWGAz8_w")),
+  img("reel-inflancer-growth", "Is your tech keeping up?", "Inflancer Technology", "9 / 16", "Simran on a studio sofa for an Inflancer reel", ig("DcRA3URzP1-")),
+  img("reel-dont-look", "Don’t look at the caption", "Trend format", "9 / 16", "Simran and a colleague holding handwritten signs", ig("DcBShC6CkCn")),
+  img("reel-tabela-dashain", "Dashain photoshoots", "Tabela Nepal", "9 / 16", "Horse photoshoot promo for Tabela Nepal", ig("DeY2rHtRywx")),
+  img("reel-inflancer-duns", "What is a DUNS number?", "Inflancer Technology", "9 / 16", "Simran explaining DUNS numbers in an office", ig("Dcn6TZFTlip")),
+  img("reel-dog-shoot", "My dog, my model", "Personal", "9 / 16", "Simran hugging her white dog", ig("De9N9dTI4_W")),
 ];
 
 export const stills: Media[] = [
-  { kind: "image", title: "Campaign key visual", meta: "4:5", ratio: "4 / 5", sample: true, src: ux("photo-1571513800374-df1bbe650e56", 1100, 1375), alt: "Woman in a mustard coat holding dried flowers", tone: ["#6b5a3c", "#2a2218"] },
-  { kind: "image", title: "Product still", meta: "1:1", ratio: "1 / 1", sample: true, src: ux("photo-1781344116880-029945a42b75", 800, 800), alt: "Amber serum bottle on a stone plinth", tone: ["#e7e1d8", "#bdb3a5"] },
-  { kind: "image", title: "Light study", meta: "1:1", ratio: "1 / 1", sample: true, src: ux("photo-1608571423902-eed4a5ad8108", 800, 800), alt: "Dropper bottle with palm-leaf shadows", tone: ["#d9cbb8", "#9b8466"] },
-  { kind: "video", title: "Studio day", meta: "16:9", ratio: "16 / 9", sample: true, src: pv("31512164/13434210_1280_720_24fps.mp4"), poster: pp(31512164), tone: ["#3b3734", "#141210"] },
+  img("portrait-2", "Above the clouds", "Personal", "4 / 5", "Simran sitting on a rock above a sea of clouds with Himalayan peaks"),
+  img("portrait-4", "Reading corner", "Personal", "4 / 5", "Simran reading in a sunny café"),
+  img("portrait-square", "Golden hour", "Personal", "4 / 5", "Simran on a hilltop under a blue sky"),
+  img("portrait-3", "Phewa Lake", "Personal", "4 / 5", "Simran sitting on the edge of a blue boat on a lake"),
 ];
 
-export const showreel: Media = {
-  kind: "video", title: "Showreel", meta: "16:9", ratio: "16 / 9", sample: true,
-  src: pv("3917524/3917524-hd_1366_720_50fps.mp4"), poster: pp(3917524, "backstage-blonde-fashion-model-3917524.jpeg"), tone: ["#2d2926", "#0e0d0c"],
+export const showreel: Media = img("reel-inflancer-dashain", "Dashain Tihar campaign", "Inflancer Technology", "16 / 9", "Simran in front of Swayambhu for a festive campaign");
+
+export type Case = {
+  slug: string; title: string; brand: string; year: string; type: string; role: string; color: string;
+  summary: string; media: Media; brief: string; approach: string; execution: string; outcome: string;
+  deliverables: string[]; work: Media[]; link: { label: string; href: string };
 };
 
-export const cases = [
+/** Case studies. Written only from what is public on Instagram. Simran should confirm roles and add verified numbers. */
+export const cases: Case[] = [
   {
-    title: "Case study one",
-    brand: "Brand name",
-    year: "Year",
-    type: "UGC campaign",
-    color: "#4a1a1f",
-    media: { kind: "image", title: "Set design", meta: "21:9", ratio: "21 / 9", sample: true, src: ux("photo-1647427854253-b92bb40c9330", 1800, 772), alt: "Pink studio set with lights", tone: ["#c46a8a", "#3a1216"] } as Media,
-    brief: "What the brand needed, in one sentence.",
-    approach: "The insight and the angle chosen.",
-    execution: "Formats, platforms, timeline.",
-    outcome: "Only verified results go here.",
+    slug: "inflancer-technology",
+    title: "Making software sound human",
+    brand: "Inflancer Technology",
+    year: "2026",
+    type: "Brand content and social",
+    role: "On-camera host, content and marketing",
+    color: "#14213d",
+    summary: "Turning a software company’s services into short, friendly reels that Nepali business owners actually watch.",
+    media: img("reel-inflancer-growth", "Is your tech keeping up?", "Inflancer Technology", "21 / 9", "Simran on a studio sofa for an Inflancer reel"),
+    brief: "Software, SaaS and automation are hard to sell on a feed. Inflancer needed its services to feel approachable to small and growing businesses in Nepal and abroad.",
+    approach: "Lead with the customer’s problem, not the tech. Each reel opens on one relatable question, in the mix of Nepali and English people really speak.",
+    execution: "A recurring presenter-led series: explainers (DUNS numbers), a process reel (“You hired us. Now what?”), a client story at Cotton Hemp Creation and a Dashain Tihar festive campaign.",
+    outcome: "A consistent, recognisable face and tone for the brand across the feed. Verified reach and lead numbers to be added.",
+    deliverables: ["Presenter-led reels", "Explainer scripts", "Festive campaign", "Client story", "Trend formats"],
+    work: [
+      img("reel-inflancer-hired", "You hired us. Now what?", "Process reel", "9 / 16", "Simran presenting an Inflancer reel", ig("DcJCgxrTVe-")),
+      img("reel-inflancer-duns", "What is a DUNS number?", "Explainer", "9 / 16", "Simran explaining DUNS numbers", ig("Dcn6TZFTlip")),
+      img("reel-cotton-hemp", "Where ideas get built", "Client story", "9 / 16", "Simran outside Cotton Hemp Creation", ig("Dc5MWGAz8_w")),
+      img("reel-inflancer-dashain", "Dashain Tihar", "Festive campaign", "9 / 16", "Simran at Swayambhu for a festive reel", ig("DddV2pjzaMV")),
+    ],
+    link: { label: "Inflancer on Instagram", href: "https://www.instagram.com/inflancer_technology/" },
   },
   {
-    title: "Case study two",
-    brand: "Brand name",
-    year: "Year",
-    type: "Social media management",
-    color: "#233127",
-    media: { kind: "video", title: "Café film", meta: "21:9", ratio: "21 / 9", sample: true, src: pv("6769796/6769796-hd_1280_720_24fps.mp4"), poster: pp(6769796), tone: ["#8a6a4e", "#1b1410"] } as Media,
-    brief: "The problem worth solving.",
-    approach: "How the story was shaped.",
-    execution: "What was made and posted.",
-    outcome: "Verified numbers, or what was learned.",
+    slug: "tabela-nepal",
+    title: "Telling a stable’s story",
+    brand: "Tabela Nepal Horsemanship Center",
+    year: "2025",
+    type: "Social media and community",
+    role: "Content, social media and admin",
+    color: "#2e3a24",
+    summary: "Reels for a Kathmandu horsemanship centre: retreats, festival photoshoots and rebuilding a community after a lost account.",
+    media: img("reel-tabela-retreat", "Resilience retreat", "Tabela Nepal", "21 / 9", "Simran with horses at Tabela Nepal"),
+    brief: "Tabela offers riding, photoshoots and a women’s resilience retreat. Each needs a different tone, and the original Instagram account had been hacked and deleted.",
+    approach: "Speak to one audience per reel: warm and direct for the women’s retreat, festive and social for Dashain bookings, honest for the account rebuild.",
+    execution: "On-camera reels at the stable, a free-slot giveaway for the women-only retreat, a Dashain photoshoot and gathering promo, and a rebuild post asking the community to follow again.",
+    outcome: "Clear, bookable offers on a restarted feed. Verified follower and booking numbers to be added.",
+    deliverables: ["On-camera reels", "Giveaway campaign", "Festive promo", "Account relaunch"],
+    work: [
+      img("reel-tabela-retreat", "Resilience retreat", "Giveaway", "9 / 16", "Simran with horses at Tabela Nepal", ig("Dc4_GMOIhm4")),
+      img("reel-tabela-dashain", "Dashain photoshoots", "Festive promo", "9 / 16", "Horse photoshoot promo", ig("DeY2rHtRywx")),
+    ],
+    link: { label: "Tabela Nepal on Instagram", href: "https://www.instagram.com/tabelanepal/" },
+  },
+  {
+    slug: "meet-on-chai",
+    title: "AI, over a cup of chai",
+    brand: "Meet on Chai",
+    year: "2026",
+    type: "Brand film",
+    role: "Talent and content",
+    color: "#4a1a1f",
+    summary: "A brand-intro reel for an AI automation company, built on one simple idea: the future of business can start with a conversation.",
+    media: img("reel-meet-on-chai", "Meet on Chai", "Brand film", "21 / 9", "Team around a café table for the Meet on Chai reel"),
+    brief: "Introduce an AI-powered company to Nepali businesses without making AI sound complicated or cold.",
+    approach: "Use the brand name as the story. A real table, real people and a cup of chai stand in for the friendly first conversation the company wants to have.",
+    execution: "A warm, café-set brand film with a short, plain-language caption about automation, better workflows and practical technology.",
+    outcome: "A brand introduction that matches the company’s name and tone. Verified results to be added.",
+    deliverables: ["Brand film", "Caption copy"],
+    work: [img("reel-meet-on-chai", "Meet on Chai", "Brand film", "9 / 16", "Team around a café table", ig("DeBbKvXDOre"))],
+    link: { label: "Meet on Chai on Instagram", href: "https://www.instagram.com/meetonchai/" },
   },
 ];
 

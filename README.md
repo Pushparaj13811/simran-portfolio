@@ -73,7 +73,7 @@ public/         favicon, _headers, media/
 - **Type:** Hanken Grotesk (variable) for display and text, set light (400) with tight tracking. Bodoni Moda italic is a rare accent: the hero tagline and the cover only. IBM Plex Mono is for captions, labels and meta. All three are self-hosted through Fontsource.
 - **Grid:** 12 columns with one gutter (`.grid`), and every section snaps to it. It becomes 6 columns under 860px.
 - **Section labels:** `(01) About ……… i / viii`, which nods to the book.
-- **Media:** an empty slot renders as a layout dummy with crop marks and a caption. Set `src` in `content/site.ts` to show real work.
+- **Media:** Simran’s own photos and reel covers live in `public/media/`, taken from her Instagram. Reel covers link to the live reels.
 - **Colour:**
 
 | Token | Value | Use |

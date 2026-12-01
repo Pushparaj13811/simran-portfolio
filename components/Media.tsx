@@ -30,6 +30,7 @@ export default function Media({ m, inView, className = "", eager, sizes = "(max-
   const { w, h } = dims(m);
   const box = useRef<HTMLDivElement>(null);
   const v = useRef<HTMLVideoElement>(null);
+  const im = useRef<HTMLImageElement>(null);
   const [seen, setSeen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const ph = !m.src;
@@ -40,6 +41,9 @@ export default function Media({ m, inView, className = "", eager, sizes = "(max-
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: "120px 0px" });
     io.observe(box.current); return () => io.disconnect();
   }, [inView]);
+
+  // an image can finish loading before React attaches onLoad
+  useEffect(() => { if (im.current?.complete && im.current.naturalWidth) setLoaded(true); }, []);
 
   const active = inView ?? seen;
   useEffect(() => {
@@ -62,7 +66,7 @@ export default function Media({ m, inView, className = "", eager, sizes = "(max-
       )}
       {!ph && m.kind === "image" && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={m.src} srcSet={srcSet(m.src!, w, h)} sizes={sizes} width={w} height={h} alt={m.alt || m.title} loading={eager ? "eager" : "lazy"} decoding="async" onLoad={() => setLoaded(true)} />
+        <img ref={im} src={m.src} srcSet={srcSet(m.src!, w, h)} sizes={sizes} width={w} height={h} alt={m.alt || m.title} loading={eager ? "eager" : "lazy"} decoding="async" onLoad={() => setLoaded(true)} />
       )}
       {ph && (
         <span className="ph-cap" aria-hidden="true">
@@ -76,11 +80,18 @@ export default function Media({ m, inView, className = "", eager, sizes = "(max-
 }
 
 /** Media with an editorial caption underneath. */
-export function Figure({ m, n, inView }: { m: M; n?: string; inView?: boolean }) {
+export function Figure({ m, n, inView, sizes }: { m: M; n?: string; inView?: boolean; sizes?: string }) {
+  const cap = <figcaption className="mono lc muted"><span>{n ? `${n}  ` : ""}{m.title}</span><span>{m.href ? "Watch ↗" : m.meta}</span></figcaption>;
   return (
     <figure className="fig">
-      <Media m={m} inView={inView} />
-      <figcaption className="mono lc muted"><span>{n ? `${n}  ` : ""}{m.title}</span><span>{m.meta}</span></figcaption>
+      {m.href ? (
+        <a className="fig-link" href={m.href} target="_blank" rel="noopener noreferrer" aria-label={`${m.title}, ${m.meta}. Watch on Instagram`}>
+          <Media m={m} inView={inView} sizes={sizes} />
+          <span className="fig-play" aria-hidden="true" />
+        </a>
+      ) : <Media m={m} inView={inView} sizes={sizes} />}
+      {cap}
+      {m.href && <p className="mono lc muted fig-sub">{m.meta}</p>}
     </figure>
   );
 }

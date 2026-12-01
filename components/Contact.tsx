@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { profile } from "@/content/site";
 import Label from "./Label";
 import { Lines } from "./Reveal";
@@ -9,6 +10,7 @@ import Clock from "./Clock";
 /** The back cover. */
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const home = usePathname() === "/";
   const copy = async () => { try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {} };
   return (
     <footer id="contact" className="back">
@@ -31,7 +33,7 @@ export default function Contact() {
         <div className="back-foot mono">
           <span>© 2026 {profile.name}</span>
           <span>Every brand has a story. Most are waiting for the right teller.</span>
-          <button className="mono" onClick={() => window.dispatchEvent(new Event("replay-cover"))}>Close the book ↑</button>
+          {home ? <button className="mono" onClick={() => window.dispatchEvent(new Event("replay-cover"))}>Close the book ↑</button> : <a className="mono" href="/">Back to the start ↑</a>}
         </div>
       </div>
     </footer>

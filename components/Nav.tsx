@@ -18,12 +18,12 @@ export default function Nav() {
     <>
       <header className="nav">
         <div className="wrap grid">
-          <a className="brand" href="#top">Simran Bohara</a>
+          <a className="brand" href="/">Simran Bohara</a>
           <span className="n2 mono">Marketing, content &amp; UGC</span>
           <span className="n3 mono"><Clock /></span>
           <nav className="n4" aria-label="Primary">
             <button ref={opener} onClick={() => setOpen(true)} aria-expanded={open} aria-controls="index">Index</button>
-            <a href="#contact">Contact</a>
+            <a href="/#contact">Contact</a>
           </nav>
         </div>
       </header>
@@ -34,7 +34,7 @@ export default function Nav() {
           <div className="index-top"><span className="mono">Index</span><button ref={closeBtn} onClick={() => setOpen(false)}>Close</button></div>
           <ol className="index-list">
             {chapters.map((c) => (
-              <li key={c.id}><a href={`#${c.id}`} onClick={() => setOpen(false)}><span className="mono">({c.n})</span><span className="t">{c.label}</span><span className="mono">→</span></a></li>
+              <li key={c.id}><a href={`/#${c.id}`} onClick={() => setOpen(false)}><span className="mono">({c.n})</span><span className="t">{c.label}</span><span className="mono">→</span></a></li>
             ))}
           </ol>
           <div className="index-foot mono lc"><a href={`mailto:${profile.email}`}>{profile.email}</a><span>{profile.location}</span></div>

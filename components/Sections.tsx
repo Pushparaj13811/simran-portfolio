@@ -3,6 +3,8 @@ import Label from "./Label";
 import Reveal, { Lines } from "./Reveal";
 import Media from "./Media";
 import Words from "./Words";
+import Arrow from "./Arrow";
+import Link from "next/link";
 
 export function About() {
   return (
@@ -68,22 +70,28 @@ export function Cases() {
   return (
     <section id="cases" aria-label="Case studies">
       {cases.map((c, i) => (
-        <article key={c.title} className="case" style={{ background: c.color }}>
+        <article key={c.slug} className="case" style={{ background: c.color }}>
           <div className="wrap grid">
             {i === 0 ? <Label id="cases">Case studies</Label> : <p className="label mono"><span>(06.{i + 1})</span><span>Case study</span><span className="f" aria-hidden="true" data-f="vi / viii" /></p>}
             <div className="case-t">
-              <p className="mono" style={{ opacity: 0.7, marginBottom: 18 }}>({String(i + 1).padStart(2, "0")}) {c.type}</p>
+              <p className="mono" style={{ opacity: 0.7, marginBottom: 18 }}>({String(i + 1).padStart(2, "0")}) {c.brand}</p>
               <Lines as="h3" lines={[c.title]} />
+              <p className="lead case-sum">{c.summary}</p>
             </div>
             <dl className="case-meta mono lc">
               <div><dt style={{ opacity: 0.6 }}>Client</dt><dd>{c.brand}</dd></div>
               <div><dt style={{ opacity: 0.6 }}>Year</dt><dd>{c.year}</dd></div>
+              <div><dt style={{ opacity: 0.6 }}>Role</dt><dd>{c.role}</dd></div>
+              <div><dt style={{ opacity: 0.6 }}>Type</dt><dd>{c.type}</dd></div>
             </dl>
-            <Reveal variant="turn" className="case-media"><Media m={c.media} /></Reveal>
-            <div className="case-body">
-              {[["Brief", c.brief], ["Approach", c.approach], ["Execution", c.execution], ["Outcome", c.outcome]].map(([k, v]) => (
-                <div key={k}><span className="mono" style={{ opacity: 0.6 }}>{k}</span><p>{v}</p></div>
-              ))}
+            <Reveal variant="turn" className="case-media">
+              <Link href={`/work/${c.slug}/`} aria-label={`Read the ${c.brand} case study`} className="strip">
+                {c.work.slice(0, 4).map((m) => <Media key={m.title} m={m} sizes="(max-width: 860px) 46vw, 24vw" />)}
+              </Link>
+            </Reveal>
+            <div className="case-foot">
+              <p className="mono lc" style={{ opacity: 0.7 }}>{c.deliverables.join("  ·  ")}</p>
+              <Link className="tlink" href={`/work/${c.slug}/`}>Read the case study <Arrow /></Link>
             </div>
           </div>
         </article>
