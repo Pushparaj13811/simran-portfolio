@@ -9,6 +9,7 @@ export function About() {
     <section id="about" className="sec paper about">
       <div className="wrap grid">
         <Label id="about" />
+        <h2 className="sr">About Simran Bohara</h2>
         <div className="stmt"><Words text={intro} /></div>
         <p className="side mono muted">Simran Bohara<br />{profile.location}</p>
         <Reveal as="dl" className="facts">
@@ -69,7 +70,7 @@ export function Cases() {
       {cases.map((c, i) => (
         <article key={c.title} className="case" style={{ background: c.color }}>
           <div className="wrap grid">
-            {i === 0 ? <Label id="cases">Case studies</Label> : <p className="label mono"><span>(06.{i + 1})</span><span>Case study</span><span className="f">vi / viii</span></p>}
+            {i === 0 ? <Label id="cases">Case studies</Label> : <p className="label mono"><span>(06.{i + 1})</span><span>Case study</span><span className="f" aria-hidden="true" data-f="vi / viii" /></p>}
             <div className="case-t">
               <p className="mono" style={{ opacity: 0.7, marginBottom: 18 }}>({String(i + 1).padStart(2, "0")}) {c.type}</p>
               <Lines as="h3" lines={[c.title]} />

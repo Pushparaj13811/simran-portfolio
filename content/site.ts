@@ -29,6 +29,9 @@ const pv = (path: string) => `https://videos.pexels.com/video-files/${path}`;
 const pp = (id: number, file = `pexels-photo-${id}.jpeg`) =>
   `https://images.pexels.com/videos/${id}/${file}?auto=compress&cs=tinysrgb&w=900`;
 
+/** Public URL of the site. Set NEXT_PUBLIC_SITE_URL in Cloudflare when you add a custom domain. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simran-portfolio.pushparajmehta002.workers.dev").replace(/\/$/, "");
+
 export const profile = {
   name: "Simran Bohara",
   firstName: "Simran",

@@ -34,6 +34,16 @@ Node 20+ recommended.
 
 `public/_headers` sets long-term caching for hashed assets and basic security headers. A custom domain can be added under the Worker → Settings → Domains & Routes.
 
+## SEO
+
+- **Canonical, Open Graph and Twitter tags**, plus a share image at `public/og.jpg` (1200×630).
+- **JSON-LD** structured data: Person, WebSite and ProfilePage, all set in `app/layout.tsx`.
+- **`sitemap.xml` and `robots.txt`**, generated at build time from `app/sitemap.ts` and `app/robots.ts`.
+- **Custom domain:** set `NEXT_PUBLIC_SITE_URL=https://your-domain.com` in Cloudflare (Settings → Variables, build-time). The canonical URL, sitemap and structured data then switch to it.
+- **Security headers** live in `public/_headers`: HSTS, CSP, nosniff, frame and referrer policy. If you add media from a new host, add that host to `img-src` or `media-src` in the CSP.
+- **Fonts** are self-hosted with `next/font/local`, preloaded and with matched fallbacks. The wordmark is sized with container units, so the page has no layout shift.
+- **Search Console:** add the site and submit `/sitemap.xml`.
+
 ## Editing content
 
 Everything lives in **`content/site.ts`**: profile, intro, experience, services, reels, stills, showreel, case studies and approach.

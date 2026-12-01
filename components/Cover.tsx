@@ -63,7 +63,7 @@ export default function Cover() {
       <div className="cover-top mono"><span>Portfolio, Vol. 01</span><span>{profile.location}</span></div>
       <div className="cover-mid">
         <span className="t it">{profile.tagline}</span>
-        <h2 className="cover-name">Simran Bohara</h2>
+        <p className="cover-name">Simran Bohara</p>
       </div>
       <div className="cover-band" />
       <div className="cover-bot mono"><span>Marketing · Content · UGC</span><span>Click to open</span></div>

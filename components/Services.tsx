@@ -31,7 +31,7 @@ export default function Services() {
         <div className="formats mono lc muted" aria-label="Formats"><span>(Formats)</span>{formats.map((f) => <span key={f}>{f}</span>)}</div>
       </div>
       <div ref={fl} className={`sv-float ${hot !== null ? "on" : ""}`} aria-hidden="true">
-        <Media m={{ kind: "image", title: s.name, meta: "4:5", ratio: "4 / 5", src: s.img, alt: "", tone: s.tone }} eager />
+        <Media m={{ kind: "image", title: s.name, meta: "4:5", ratio: "4 / 5", src: s.img, alt: "", tone: s.tone }} sizes="260px" eager />
       </div>
     </section>
   );

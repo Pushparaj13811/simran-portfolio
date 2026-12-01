@@ -9,7 +9,7 @@ export default function Label({ id, children }: { id: string; children?: React.R
     <p className="label mono">
       <span>({c.n})</span>
       <span>{children ?? c.label}</span>
-      <span className="f">{roman[i]} / {roman[chapters.length - 1]}</span>
+      <span className="f" aria-hidden="true" data-f={`${roman[i]} / ${roman[chapters.length - 1]}`} />
     </p>
   );
 }

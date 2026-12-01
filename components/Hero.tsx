@@ -20,13 +20,13 @@ export default function Hero() {
           </div>
         </div>
         <div className="grid hero-mid">
-          <h1 className="hero-tag it">
+          <p className="hero-tag it">
             <span className="mask"><span>Stories with</span></span>
             <span className="mask"><span style={{ ["--d" as string]: "0.08s" }}>a job to do.</span></span>
-          </h1>
+          </p>
           <figure className="hero-fig fig" style={{ margin: 0 }}><Media m={heroClip} eager /></figure>
         </div>
-        <FitText as="p" text="Simran Bohara" />
+        <FitText as="h1" text="Simran Bohara" />
         <div className="grid hero-meta mono">
           <span>Kathmandu, 27.71°N 85.32°E</span>
           <span>Inflancer Technology</span>
