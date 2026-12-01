@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title, description: c.summary,
     alternates: { canonical: `/work/${c.slug}/` },
-    openGraph: { type: "article", url: `/work/${c.slug}/`, title, description: c.summary, images: [{ url: c.media.src!, alt: c.media.alt }] },
-    twitter: { card: "summary_large_image", title, description: c.summary, images: [c.media.src!] },
+    openGraph: { type: "article", url: `/work/${c.slug}/`, title, description: c.summary, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${c.brand} case study by Simran Bohara` }] },
+    twitter: { card: "summary_large_image", title, description: c.summary, images: ["/og.jpg"] },
   };
 }
 

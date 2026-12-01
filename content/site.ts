@@ -23,7 +23,7 @@ export type Media = {
 
 
 /** Public URL of the site. Set NEXT_PUBLIC_SITE_URL in Cloudflare when you add a custom domain. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simran-portfolio.pushparajmehta002.workers.dev").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://simranbohara.com.np").replace(/\/$/, "");
 
 export const profile = {
   name: "Simran Bohara",
@@ -70,18 +70,18 @@ export const principles = [
 ];
 
 export const services = [
-  { name: "Digital marketing", line: "Plans that tie every post to a goal.", gets: "Channel plan, goals, monthly review", tone: ["#c9a58c", "#5b3626"] as [string, string], img: "/media/reel-inflancer-growth.jpg" },
-  { name: "Content creation", line: "Ideas, scripts, shoots, edits and captions.", gets: "Concepts, shoot days, edited assets", tone: ["#a9b29c", "#4b5645"] as [string, string], img: "/media/reel-dont-look.jpg" },
-  { name: "UGC content", line: "Real-feeling video for product pages and ads.", gets: "Hooks, demos, reviews, raw and edited cuts", tone: ["#d8c19a", "#8a6a3c"] as [string, string], img: "/media/reel-cotton-hemp.jpg" },
-  { name: "Social media management", line: "Calendars, community and steady consistency.", gets: "Calendar, posting, replies, reporting", tone: ["#9aa4b0", "#39414c"] as [string, string], img: "/media/reel-tabela-dashain.jpg" },
-  { name: "Brand storytelling", line: "The one idea your audience retells.", gets: "Story platform, voice, key messages", tone: ["#b98a86", "#4a1a1f"] as [string, string], img: "/media/reel-meet-on-chai.jpg" },
-  { name: "Campaign strategy", line: "From brief, to launch, to what we learned.", gets: "Brief, concept, rollout, wrap report", tone: ["#c4b6a3", "#5c5245"] as [string, string], img: "/media/reel-inflancer-dashain.jpg" },
-  { name: "Sales & business development", line: "Conversations that turn interest into deals.", gets: "Pitch material, outreach, follow-up", tone: ["#a39a8f", "#2f2b27"] as [string, string], img: "/media/reel-inflancer-hired.jpg" },
+  { name: "Digital marketing", line: "Plans that tie every post to a goal.", gets: "Channel plan, goals, monthly review", tone: ["#c9a58c", "#5b3626"] as [string, string], img: "/media/reel-inflancer-growth.webp" },
+  { name: "Content creation", line: "Ideas, scripts, shoots, edits and captions.", gets: "Concepts, shoot days, edited assets", tone: ["#a9b29c", "#4b5645"] as [string, string], img: "/media/reel-dont-look.webp" },
+  { name: "UGC content", line: "Real-feeling video for product pages and ads.", gets: "Hooks, demos, reviews, raw and edited cuts", tone: ["#d8c19a", "#8a6a3c"] as [string, string], img: "/media/reel-cotton-hemp.webp" },
+  { name: "Social media management", line: "Calendars, community and steady consistency.", gets: "Calendar, posting, replies, reporting", tone: ["#9aa4b0", "#39414c"] as [string, string], img: "/media/reel-tabela-dashain.webp" },
+  { name: "Brand storytelling", line: "The one idea your audience retells.", gets: "Story platform, voice, key messages", tone: ["#b98a86", "#4a1a1f"] as [string, string], img: "/media/reel-meet-on-chai.webp" },
+  { name: "Campaign strategy", line: "From brief, to launch, to what we learned.", gets: "Brief, concept, rollout, wrap report", tone: ["#c4b6a3", "#5c5245"] as [string, string], img: "/media/reel-inflancer-dashain.webp" },
+  { name: "Sales & business development", line: "Conversations that turn interest into deals.", gets: "Pitch material, outreach, follow-up", tone: ["#a39a8f", "#2f2b27"] as [string, string], img: "/media/reel-inflancer-hired.webp" },
 ];
 
 const ig = (id: string) => `https://www.instagram.com/reel/${id}/`;
 const img = (file: string, title: string, meta: string, ratio: string, alt: string, href?: string): Media =>
-  ({ kind: "image", title, meta, ratio, src: `/media/${file}.jpg`, alt, href, tone: ["#3a322c", "#141210"] });
+  ({ kind: "image", title, meta, ratio, src: `/media/${file}.webp`, alt, href, tone: ["#3a322c", "#141210"] });
 
 export const heroClip: Media = img("portrait-1", "Simran Bohara", "Kathmandu", "4 / 5", "Simran Bohara smiling at a café table");
 
